@@ -41,9 +41,9 @@ public class WhatsAppListener extends NotificationListenerService {
             Notifications.refreshStatus(this);
             OtpHandler.sendWaiting(this);
         } else if (chosen != null && chat.name.equalsIgnoreCase(chosen.name)) {
-            store.logOnce(getString(R.string.log_lookalike, chat.name));
+            store.logOnce(LogEntry.Type.LOOKALIKE, chat.name);
         }
-        store.touch();
+        Store.touch();
     }
 
     /** The group this notification belongs to, or null for a one-to-one chat. */

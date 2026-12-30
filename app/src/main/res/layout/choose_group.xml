@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        style="@style/Fill"
+        android:orientation="vertical"
+        android:paddingTop="12dp">
+
+        <LinearLayout android:id="@+id/groups" style="@style/Fill" android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/hint"
+            style="@style/Body"
+            android:paddingStart="24dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="8dp" />
+    </LinearLayout>
+</ScrollView>

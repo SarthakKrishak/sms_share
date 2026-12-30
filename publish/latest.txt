@@ -1,4 +1,4 @@
-versionCode=3
-versionName=1.2
-sha256=56a57d9a3bec2346077a461d85d93684f6713adb63256af136fddec3f34240e1
-notes=Updates from inside the app.
+versionCode=5
+versionName=1.4
+sha256=04304f700716b28dfd86c524377e6ba947da127ff2e63d11959f994893f42b8c
+notes=Uses less battery

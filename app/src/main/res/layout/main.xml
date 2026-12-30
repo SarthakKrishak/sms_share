@@ -3,38 +3,61 @@
     android:id="@+id/scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:fitsSystemWindows="true"
+    android:scrollbars="none">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        style="@style/Fill"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="32dp">
 
         <LinearLayout
+            style="@style/Fill"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Fill"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/app_name"
+                android:textColor="@color/ink"
+                android:textSize="22sp" />
+
+            <Button
+                android:id="@+id/language"
+                style="@style/Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/pill"
+                android:contentDescription="@string/btn_language_hint"
+                android:drawableStart="@drawable/ic_language"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/accent"
+                android:minHeight="48dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/btn_language" />
+        </LinearLayout>
+
+        <!-- New version -->
+        <LinearLayout
             android:id="@+id/update_card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/mode_on"
-            android:orientation="vertical"
+            style="@style/Card"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/card_accent"
             android:padding="16dp"
             android:visibility="gone">
 
-            <TextView
-                android:id="@+id/update_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="@color/ink"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+            <TextView android:id="@+id/update_title" style="@style/Title" />
 
-            <TextView
-                android:id="@+id/update_notes"
-                style="@style/Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp" />
+            <TextView android:id="@+id/update_notes" style="@style/Body" android:layout_marginTop="2dp" />
 
             <Button
                 android:id="@+id/update"
@@ -45,111 +68,171 @@
                 android:text="@string/btn_update" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/status_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="@color/ink"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+        <!-- Is it working? If not, what to press -->
+        <LinearLayout
+            android:id="@+id/hero"
+            style="@style/Fill"
+            android:background="@drawable/hero"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-        <TextView
-            android:id="@+id/status_detail"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="20dp"
-            android:accessibilityLiveRegion="polite"
-            android:textSize="17sp" />
+            <LinearLayout
+                style="@style/Fill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-        <RadioGroup
-            android:id="@+id/modes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+                <ImageView
+                    android:id="@+id/hero_icon"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/dot"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp" />
 
-        <TextView style="@style/Heading"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/group_heading" />
+                <TextView
+                    android:id="@+id/hero_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFamily="sans-serif-medium"
+                    android:textSize="24sp" />
+            </LinearLayout>
 
-        <TextView
-            android:id="@+id/group_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:textColor="@color/ink"
-            android:textSize="20sp" />
+            <TextView
+                android:id="@+id/hero_detail"
+                style="@style/Fill"
+                android:layout_marginTop="12dp"
+                android:lineSpacingMultiplier="1.1"
+                android:textSize="17sp" />
 
-        <Button
-            android:id="@+id/choose"
-            style="@style/Button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            <Button
+                android:id="@+id/hero_action"
+                style="@style/Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+        </LinearLayout>
 
-        <Button
-            android:id="@+id/test"
-            style="@style/Button.Outline"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="@string/btn_test" />
+        <!-- First time only -->
+        <LinearLayout
+            android:id="@+id/first_run"
+            style="@style/Fill"
+            android:orientation="vertical"
+            android:visibility="gone">
 
-        <TextView style="@style/Heading"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/setup_heading" />
+            <LinearLayout
+                android:id="@+id/first_steps"
+                style="@style/Card"
+                android:layout_marginTop="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp" />
+
+            <Button
+                android:id="@+id/skip_group"
+                style="@style/Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_skip_group" />
+        </LinearLayout>
+
+        <!-- Everyday controls -->
+        <LinearLayout
+            android:id="@+id/controls"
+            style="@style/Fill"
+            android:orientation="vertical">
+
+            <TextView style="@style/Heading" android:text="@string/modes_heading" />
+
+            <LinearLayout android:id="@+id/modes" style="@style/Card" />
+
+            <TextView
+                android:id="@+id/own_login_tip"
+                style="@style/Body"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="10dp"
+                android:text="@string/own_login_tip" />
+
+            <TextView style="@style/Heading" android:text="@string/group_heading" />
+
+            <LinearLayout style="@style/Card" android:padding="16dp">
+
+                <LinearLayout
+                    style="@style/Fill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/tile"
+                        android:backgroundTint="@color/selected"
+                        android:importantForAccessibility="no"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_group"
+                        android:tint="@color/accent" />
+
+                    <TextView
+                        android:id="@+id/group_name"
+                        style="@style/Title"
+                        android:layout_width="0dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/test"
+                    style="@style/Button.Outline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/btn_test" />
+
+                <Button
+                    android:id="@+id/choose"
+                    style="@style/Button.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <TextView style="@style/Heading" android:text="@string/log_heading" />
+
+            <LinearLayout
+                android:id="@+id/log"
+                style="@style/Card"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp" />
+
+            <TextView style="@style/Heading" android:text="@string/help_heading" />
+
+            <include android:id="@+id/help" layout="@layout/expander" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" />
+
+            <include android:id="@+id/permissions" layout="@layout/expander" />
+        </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/setup"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/card"
-            android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="6dp" />
+            style="@style/Fill"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView style="@style/Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="10dp"
-            android:text="@string/setup_autostart" />
+            <TextView
+                android:id="@+id/version"
+                style="@style/Body"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
 
-        <Button
-            android:id="@+id/app_settings"
-            style="@style/Button.Outline"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_app_settings" />
-
-        <TextView style="@style/Heading"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/log_heading" />
-
-        <TextView
-            android:id="@+id/log"
-            style="@style/Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:lineSpacingExtra="6dp"
-            android:textIsSelectable="true" />
-
-        <TextView
-            android:id="@+id/version"
-            style="@style/Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:layout_marginBottom="10dp" />
-
-        <Button
-            android:id="@+id/check_update"
-            style="@style/Button.Outline"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_check_update" />
+            <Button
+                android:id="@+id/check_update"
+                style="@style/Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingEnd="4dp"
+                android:text="@string/btn_check_update" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

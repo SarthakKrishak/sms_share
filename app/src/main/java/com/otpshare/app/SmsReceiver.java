@@ -21,7 +21,7 @@ public class SmsReceiver extends BroadcastReceiver {
         for (SmsMessage p : parts) if (p != null) body.append(p.getDisplayMessageBody());
         String code = OtpParser.findCode(body.toString());
         if (code == null) {
-            store.log(c.getString(R.string.log_other_sbm));
+            store.log(LogEntry.Type.OTHER_SBM, "");
         } else if (Store.isNewSms(code, parts[0].getTimestampMillis())) {
             OtpHandler.onOtp(c, code);
         }

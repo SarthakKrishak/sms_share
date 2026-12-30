@@ -18,7 +18,7 @@ public class InstallReceiver extends BroadcastReceiver {
         }
         if (status == PackageInstaller.STATUS_SUCCESS || status == PackageInstaller.STATUS_FAILURE_ABORTED) return;
         Log.w("OtpShare", "Install status " + status + ": " + i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE));
-        new Store(c).log(c.getString(status == PackageInstaller.STATUS_FAILURE_BLOCKED
-                ? R.string.log_update_blocked : R.string.log_update_failed));
+        new Store(c).log(status == PackageInstaller.STATUS_FAILURE_BLOCKED
+                ? LogEntry.Type.UPDATE_BLOCKED : LogEntry.Type.UPDATE_FAILED, "");
     }
 }

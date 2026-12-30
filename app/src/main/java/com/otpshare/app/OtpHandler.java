@@ -14,18 +14,18 @@ final class OtpHandler {
         switch (store.mode()) {
             case AUTO:
                 if (GroupLink.sendOtp(c, code)) {
-                    store.log(c.getString(R.string.log_sent, OtpParser.mask(code)));
+                    store.log(LogEntry.Type.SENT, OtpParser.mask(code));
                 } else {
                     store.addWaiting(code);
                     copy(c, code);
                     Notifications.alert(c, code, false);
-                    store.log(c.getString(R.string.log_not_sent, OtpParser.mask(code)));
+                    store.log(LogEntry.Type.NOT_SENT, OtpParser.mask(code));
                 }
                 break;
             case COPY:
                 copy(c, code);
                 Notifications.alert(c, code, true);
-                store.log(c.getString(R.string.log_copied, OtpParser.mask(code)));
+                store.log(LogEntry.Type.COPIED, OtpParser.mask(code));
                 break;
             case STOPPED:
                 break;
@@ -39,7 +39,7 @@ final class OtpHandler {
         for (String code : store.takeWaiting()) {
             if (GroupLink.sendOtp(c, code)) {
                 Notifications.cancelAlert(c, code);
-                store.log(c.getString(R.string.log_sent_late, OtpParser.mask(code)));
+                store.logSentLate(OtpParser.mask(code));
             } else {
                 store.addWaiting(code);
             }

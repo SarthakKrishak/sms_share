@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="listener_label">OTP Share: WhatsApp ग्रुप में भेजने के लिए</string>
+    <string name="btn_language">English</string>
+    <string name="btn_language_hint">भाषा बदलें: English</string>
+
+    <!-- Top of the screen -->
+    <string name="hero_first">चलिए, सेटअप करें</string>
+    <string name="hero_first_detail">%2$d में से चरण %1$d। इन्हें एक-एक करके पूरा करें। यह सिर्फ़ एक बार करना है।</string>
+    <string name="hero_ready">तैयार है</string>
+    <string name="hero_ready_detail">नए OTP अपने आप %1$s में चले जाएँगे।</string>
+    <string name="hero_waiting">एक नए मैसेज का इंतज़ार है</string>
+    <string name="hero_waiting_detail">किसी से कहें कि वे अपने फ़ोन से %1$s में \u201chi\u201d भेजें। उसके बाद OTP अपने आप जाएँगे।</string>
+    <string name="hero_group">ग्रुप चुनें</string>
+    <string name="hero_group_detail">वह WhatsApp ग्रुप चुनें जिसमें OTP भेजने हैं।</string>
+    <string name="hero_permission">अनुमति चाहिए</string>
+    <string name="hero_copy">सिर्फ़ कॉपी चालू है</string>
+    <string name="hero_copy_detail">नए OTP कॉपी हो जाएँगे। उन्हें ग्रुप में आप खुद पेस्ट करें।</string>
+    <string name="hero_stopped">बंद है</string>
+    <string name="hero_stopped_detail">OTP न कॉपी होंगे, न भेजे जाएँगे।</string>
+    <string name="btn_start_auto">अपने आप भेजना शुरू करें</string>
+
+    <!-- Modes -->
+    <string name="modes_heading">नया OTP आने पर</string>
+    <string name="mode_auto">अपने आप भेजें</string>
+    <string name="mode_auto_detail">WhatsApp ग्रुप में भेज दें</string>
+    <string name="mode_copy">सिर्फ़ कॉपी करें</string>
+    <string name="mode_copy_detail">कॉपी हो जाए, पेस्ट खुद करना है</string>
+    <string name="mode_stopped">बंद</string>
+    <string name="mode_stopped_detail">कुछ न करें</string>
+    <string name="own_login_tip">पोर्टल पर खुद लॉगिन कर रहे हैं? पहले \u201cबंद\u201d चुनें, नहीं तो आपका अपना OTP भी ग्रुप में चला जाएगा।</string>
+
+    <!-- Group -->
+    <string name="group_heading">WhatsApp ग्रुप</string>
+    <string name="group_none">अभी नहीं चुना</string>
+    <string name="btn_choose">ग्रुप चुनें</string>
+    <string name="btn_change">ग्रुप बदलें</string>
+    <string name="btn_test">टेस्ट मैसेज भेजें</string>
+    <string name="test_title">टेस्ट मैसेज भेजें?</string>
+    <string name="test_confirm">%1$s में \u201cOTP Share test message\u201d भेजा जाएगा।</string>
+    <string name="btn_send">भेजें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="test_done">WhatsApp को दे दिया। ग्रुप में देख लें।</string>
+    <string name="test_failed">नहीं भेजा गया। किसी से ग्रुप में \u201chi\u201d भेजने को कहें, फिर दोबारा कोशिश करें।</string>
+    <string name="groups_empty">1. इस फ़ोन पर WhatsApp बंद करें।\n\n2. किसी से कहें कि वे अपने फ़ोन से ग्रुप में \u201chi\u201d भेजें।\n\nग्रुप यहाँ अपने आप दिख जाएगा। ग्रुप म्यूट नहीं होना चाहिए।</string>
+    <string name="groups_missing">आपका ग्रुप यहाँ नहीं है? इस फ़ोन पर WhatsApp बंद करें और किसी से ग्रुप में \u201chi\u201d भेजने को कहें। ग्रुप यहाँ अपने आप दिख जाएगा।</string>
+    <string name="groups_need_access">पहले नोटिफ़िकेशन एक्सेस चालू करें। ऐप उसी से आपके ग्रुप ढूँढता है।</string>
+
+    <!-- Setup steps and permissions -->
+    <string name="step_sms">SBM के OTP पढ़ना</string>
+    <string name="step_sms_why">इससे OTP आते ही ऐप को दिख जाता है। बाकी मैसेज पर ऐप ध्यान नहीं देता।</string>
+    <string name="step_notify">नोटिफ़िकेशन दिखाना</string>
+    <string name="step_notify_why">OTP कॉपी होने पर, या न भेजे जाने पर, आपको बताता है।</string>
+    <string name="step_listener">नोटिफ़िकेशन एक्सेस</string>
+    <string name="step_listener_why">इससे ऐप आपके WhatsApp ग्रुप में जवाब भेज पाता है। सूची में OTP Share चुनें और उसे चालू करें।</string>
+    <string name="step_battery">ऐप को चलने दें</string>
+    <string name="step_battery_why">इससे फ़ोन बैटरी बचाने के लिए ऐप को बंद नहीं करेगा।</string>
+    <string name="step_autostart">ऑटोस्टार्ट (Autostart)</string>
+    <string name="step_autostart_why">अगली स्क्रीन पर Autostart का स्विच हो, तो उसे चालू करें। न हो, तो वापस आ जाएँ।</string>
+    <string name="step_group">WhatsApp ग्रुप चुनें</string>
+    <string name="step_group_why">OTP सिर्फ़ इसी ग्रुप में जाएँगे।</string>
+    <string name="btn_allow">अनुमति दें</string>
+    <string name="btn_open_settings">सेटिंग खोलें</string>
+    <string name="btn_skip_group">छोड़ें, OTP खुद पेस्ट करना है</string>
+    <string name="step_done">पूरा हुआ</string>
+    <string name="permissions_done">अनुमतियाँ: सब पूरी</string>
+    <string name="permissions_left">अनुमतियाँ: %1$d बाकी</string>
+
+    <!-- History -->
+    <string name="log_heading">हाल के OTP</string>
+    <string name="log_empty">नए OTP यहाँ दिखेंगे।</string>
+    <string name="log_code">OTP %1$s</string>
+    <string name="log_sent">ग्रुप में भेजा गया</string>
+    <string name="log_sent_late">थोड़ी देर बाद ग्रुप में भेजा गया</string>
+    <string name="log_not_sent">नहीं भेजा गया, कॉपी कर दिया</string>
+    <string name="log_copied">कॉपी किया गया</string>
+    <string name="log_other_sbm">SBM का कोई और मैसेज</string>
+    <string name="log_other_sbm_detail">शेयर नहीं किया गया</string>
+    <string name="log_lookalike">%1$s नाम का एक और ग्रुप है</string>
+    <string name="log_lookalike_detail">उसमें कुछ नहीं भेजा जाता</string>
+    <string name="log_update_blocked">अपडेट इंस्टॉल नहीं हुआ</string>
+    <string name="log_update_blocked_detail">फ़ोन ने उसे रोक दिया</string>
+    <string name="log_update_failed_detail">दोबारा कोशिश करें</string>
+    <string name="btn_show_all">सब दिखाएँ</string>
+    <string name="btn_show_less">कम दिखाएँ</string>
+
+    <!-- Help -->
+    <string name="help_heading">मदद</string>
+    <string name="help_title">OTP ग्रुप में नहीं पहुँचा?</string>
+    <string name="help_1">इस स्क्रीन पर सबसे ऊपर देखें। \u201cतैयार है\u201d न लिखा हो, तो वहाँ जो लिखा है वह करें।</string>
+    <string name="help_2">देखें कि इस फ़ोन में इंटरनेट चल रहा है।</string>
+    <string name="help_3">पोर्टल से नया OTP मँगाएँ। पुराने OTP काम नहीं करते।</string>
+    <string name="help_4">फिर भी नहीं पहुँचा? \u201cसिर्फ़ कॉपी करें\u201d चुनें और OTP ग्रुप में पेस्ट करें।</string>
+    <string name="expanded">खुला</string>
+    <string name="collapsed">बंद</string>
+
+    <!-- Updates -->
+    <string name="version">वर्शन %1$s</string>
+    <string name="btn_check_update">अपडेट देखें</string>
+    <string name="btn_update">ऐप अपडेट करें</string>
+    <string name="update_title">नया वर्शन %1$s तैयार है</string>
+    <string name="update_tap">दबाकर OTP Share खोलें और अपडेट करें।</string>
+    <string name="update_busy">डाउनलोड हो रहा है\u2026</string>
+    <string name="update_none">आपके पास सबसे नया वर्शन है।</string>
+    <string name="update_offline">अपडेट नहीं देख पाए। इंटरनेट देखें और दोबारा कोशिश करें।</string>
+    <string name="update_not_genuine">यह अपडेट फ़ाइल असली नहीं है। कुछ भी इंस्टॉल नहीं हुआ।</string>
+    <string name="update_failed">अपडेट शुरू नहीं हो सका। दोबारा कोशिश करें।</string>
+    <string name="update_allow_title">अपडेट की अनुमति दें</string>
+    <string name="update_allow">अगली स्क्रीन पर स्विच चालू करें। फिर वापस आकर \u201cऐप अपडेट करें\u201d दोबारा दबाएँ। यह सिर्फ़ एक बार करना है।</string>
+
+    <!-- Notifications -->
+    <string name="btn_stop">बंद करें</string>
+    <string name="status_auto">अपने आप भेजना चालू है</string>
+    <string name="status_copy">सिर्फ़ कॉपी चालू है</string>
+    <string name="status_ready">तैयार है। OTP %1$s में जाएँगे।</string>
+    <string name="status_waiting">%1$s में एक नए मैसेज का इंतज़ार है। किसी से वहाँ \u201chi\u201d भेजने को कहें।</string>
+    <string name="status_no_group">पहले WhatsApp ग्रुप चुनें।</string>
+    <string name="status_copy_detail">नए OTP कॉपी होंगे, पेस्ट आपको करना है।</string>
+    <string name="channel_update">नए वर्शन</string>
+    <string name="channel_status">अभी का मोड</string>
+    <string name="channel_otp">पेस्ट करने के लिए OTP</string>
+    <string name="alert_locked">OTP कॉपी हो गया। देखने के लिए फ़ोन अनलॉक करें।</string>
+    <string name="alert_copied">कॉपी हो गया। WhatsApp खोलने के लिए दबाएँ।</string>
+    <string name="alert_not_sent">नहीं भेजा गया। कॉपी कर दिया है। WhatsApp खोलने के लिए दबाएँ।</string>
+</resources>

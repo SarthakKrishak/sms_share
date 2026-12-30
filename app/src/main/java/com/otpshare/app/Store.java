@@ -31,7 +31,7 @@ final class Store {
         }
     }
 
-    void setMode(Mode m) { prefs.edit().putString("mode", m.name()).apply(); }
+    void setMode(Mode m) { prefs.edit().putString("mode", m.name()).putBoolean("setup_done", true).apply(); }
 
     Chat group() { return Chat.decode(prefs.getString("group", null)); }
 
@@ -85,22 +85,57 @@ final class Store {
 
     void setLatest(String text) { prefs.edit().putString("latest", text).apply(); }
 
-    void log(String text) {
+    void log(LogEntry.Type type, String detail) {
         List<String> all = lines("log");
-        all.add(0, System.currentTimeMillis() + "|" + text);
+        all.add(0, new LogEntry(System.currentTimeMillis(), type, detail).encode());
         putLines("log", all, MAX_LOG);
     }
 
     /** For warnings that could repeat with every message. */
-    void logOnce(String text) {
-        List<String> all = lines("log");
-        if (all.isEmpty() || !all.get(0).endsWith("|" + text)) log(text);
+    void logOnce(LogEntry.Type type, String detail) {
+        List<LogEntry> all = log();
+        if (all.isEmpty() || all.get(0).type != type || !all.get(0).detail.equals(detail)) log(type, detail);
     }
 
-    List<String> log() { return lines("log"); }
+    /** A held-back OTP went out after all: its "not sent" line becomes "sent". */
+    void logSentLate(String maskedCode) {
+        List<String> all = lines("log");
+        for (String line : all) {
+            LogEntry e = LogEntry.decode(line);
+            if (e.type == LogEntry.Type.NOT_SENT && e.detail.equals(maskedCode)) {
+                all.remove(line);
+                break;
+            }
+        }
+        putLines("log", all, MAX_LOG);
+        log(LogEntry.Type.SENT_LATE, maskedCode);
+    }
 
-    /** Nudges the open screen to redraw when something outside the preferences changed. */
-    void touch() { prefs.edit().putLong("tick", System.nanoTime()).apply(); }
+    List<LogEntry> log() {
+        List<LogEntry> out = new ArrayList<>();
+        for (String line : lines("log")) out.add(LogEntry.decode(line));
+        return out;
+    }
+
+    /** True once he has chosen a group or a mode; until then the screen shows only the setup. */
+    boolean setupDone() {
+        return prefs.getBoolean("setup_done", false) || group() != null || mode() != Mode.STOPPED;
+    }
+
+    /** "hi" or "en" once picked in the app, otherwise null. */
+    String language() { return prefs.getString("language", null); }
+
+    void setLanguage(String tag) { prefs.edit().putString("language", tag).apply(); }
+
+    boolean autostartSeen() { return prefs.getBoolean("autostart_seen", false); }
+
+    void setAutostartSeen() { prefs.edit().putBoolean("autostart_seen", true).apply(); }
+
+    /** Redraws the app's screen, set only while it is open. */
+    static Runnable screen;
+
+    /** Something outside the preferences changed. Costs nothing while the screen is closed. */
+    static void touch() { if (screen != null) screen.run(); }
 
     private List<String> lines(String key) {
         List<String> out = new ArrayList<>();

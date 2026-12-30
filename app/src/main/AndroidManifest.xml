@@ -74,6 +74,10 @@
             android:exported="true"
             android:label="@string/listener_label"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <!-- Music, downloads and maps update all the time. Android 12+ then does not wake the app for them. -->
+            <meta-data
+                android:name="android.service.notification.disabled_filter_types"
+                android:value="ongoing" />
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>

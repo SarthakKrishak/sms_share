@@ -1,20 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Heading">
-        <item name="android:textSize">18sp</item>
-        <item name="android:textStyle">bold</item>
+    <style name="Fill">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="Heading" parent="Fill">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">@color/ink</item>
         <item name="android:layout_marginTop">28dp</item>
-        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:layout_marginStart">4dp</item>
         <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
     </style>
-    <style name="Body">
-        <item name="android:textSize">16sp</item>
+    <style name="Title" parent="Fill">
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+    <style name="Body" parent="Fill">
+        <item name="android:textSize">15sp</item>
         <item name="android:textColor">@color/muted</item>
+        <item name="android:lineSpacingMultiplier">1.1</item>
+    </style>
+    <style name="Card" parent="Fill">
+        <item name="android:background">@drawable/card</item>
+        <item name="android:clipToOutline" tools:targetApi="31">true</item>
+        <item name="android:orientation">vertical</item>
     </style>
     <style name="Button">
         <item name="android:background">@drawable/btn</item>
         <item name="android:textColor">@color/on_accent</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textSize">16sp</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">52dp</item>
@@ -24,6 +41,15 @@
     </style>
     <style name="Button.Outline">
         <item name="android:background">@drawable/btn_outline</item>
+        <item name="android:textColor">@color/accent</item>
+    </style>
+    <style name="Button.Text">
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:textColor">@color/accent</item>
+    </style>
+    <style name="DialogButton" parent="android:Widget.Material.Button.Borderless.Colored">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:textColor">@color/accent</item>
     </style>
 </resources>

@@ -13,8 +13,8 @@ android {
         // Keep below 37: apps targeting Android 17 get OTP texts three hours late.
         targetSdk 35
         // release.ps1 changes these two.
-        versionCode 3
-        versionName '1.2'
+        versionCode 5
+        versionName '1.4'
         // Folder that holds latest.txt and the APKs. Tests may point it at a local http server.
         def updateUrl = providers.gradleProperty('updateUrl').getOrElse('')
         if (updateUrl && !updateUrl.endsWith('/')) throw new GradleException('updateUrl must end with /')
