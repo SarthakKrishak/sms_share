@@ -1,0 +1,4 @@
+*.apk binary
+*.jar binary
+publish/latest.txt text eol=lf
+gradlew text eol=lf

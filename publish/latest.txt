@@ -1,0 +1,4 @@
+versionCode=3
+versionName=1.2
+sha256=56a57d9a3bec2346077a461d85d93684f6713adb63256af136fddec3f34240e1
+notes=Updates from inside the app.

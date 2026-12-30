@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+
+def keyFile = rootProject.file('keystore.properties')
+def keys = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+android {
+    namespace 'com.otpshare.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.otpshare.app'
+        minSdk 26
+        // Keep below 37: apps targeting Android 17 get OTP texts three hours late.
+        targetSdk 35
+        // release.ps1 changes these two.
+        versionCode 3
+        versionName '1.2'
+        // Folder that holds latest.txt and the APKs. Tests may point it at a local http server.
+        def updateUrl = providers.gradleProperty('updateUrl').getOrElse('')
+        if (updateUrl && !updateUrl.endsWith('/')) throw new GradleException('updateUrl must end with /')
+        buildConfigField 'String', 'UPDATE_URL', "\"${updateUrl}\""
+        manifestPlaceholders = [cleartext: updateUrl.startsWith('http://') ? 'true' : 'false']
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        if (keyFile.exists()) {
+            release {
+                storeFile rootProject.file(keys['storeFile'])
+                storePassword keys['storePassword']
+                keyAlias keys['keyAlias']
+                keyPassword keys['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies { testImplementation 'junit:junit:4.13.2' }
